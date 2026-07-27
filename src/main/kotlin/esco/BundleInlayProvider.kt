@@ -70,12 +70,11 @@ class BundleCollector(editor: Editor) : FactoryInlayHintsCollector(editor) {
             val displayText = if (stripped.length > 120) stripped.substring(0, 120) + "…" else stripped
             val trimmed = displayText.trim().replace("\n", " ")
 
-            val hintOffset = element.textRange.startOffset + localIdx + method.length + 1
             val textPart = factory.smallText(trimmed)
             val pill = factory.roundWithBackgroundAndSmallInset(textPart)
             val withTooltip = factory.withTooltip("Bundle: $key", pill)
 
-            sink.addInlineElement(hintOffset, true, withTooltip, false)
+            sink.addBlockElement(element.textRange.startOffset, false, true, 0, withTooltip)
         }
 
         return true
